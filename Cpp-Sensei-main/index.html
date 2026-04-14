@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cpp Sensei - Interactive C++ Learning Platform</title>
+    <meta name="description"
+        content="Learn C++ programming with AI-powered explanations, interactive code editor, and beginner-friendly tutorials.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="public/styles.css">
+</head>
+
+<body class="light-mode">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-mascot">🥋</div>
+            <h2 class="loading-title">Cpp Sensei</h2>
+            <p class="loading-text">Preparing your learning experience...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <div class="navbar-logo">
+                <div class="logo-icon">🥋</div>
+                <span class="logo-text">Cpp Sensei</span>
+            </div>
+
+            <!-- Navigation Menu -->
+            <div class="navbar-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+
+            <!-- Right Side -->
+            <div class="navbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i data-lucide="sun" class="theme-icon light-icon"></i>
+                    <i data-lucide="moon" class="theme-icon dark-icon"></i>
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section-home">
+        <main class="workspace">
+            <!-- Left Panel - Code Editor -->
+            <div class="code-editor-panel">
+                <div class="code-editor">
+                    <!-- Editor Header -->
+                    <div class="editor-header">
+                        <div class="editor-header-left">
+                            <!-- Language Label -->
+                            <div class="language-label">
+                                <span class="language-icon">⚡</span>
+                                <span class="language-name">C++</span>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="editor-actions">
+                                <button class="btn btn-primary btn-sm" id="runCode">
+                                    <i data-lucide="play"></i>
+                                    Run
+                                </button>
+                                <button class="btn btn-secondary btn-sm" id="lineExplain">
+                                    <i data-lucide="lightbulb"></i>
+                                    Line-by-Line
+                                </button>
+                                <button class="btn btn-accent btn-sm" id="fullExplain">
+                                    <i data-lucide="book-open"></i>
+                                    Full Explain
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Utility Buttons -->
+                        <div class="editor-header-right">
+                            <button class="btn btn-ghost btn-sm" id="copyCode" aria-label="Copy code">
+                                <i data-lucide="copy"></i>
+                            </button>
+                            <button class="btn btn-ghost btn-sm" id="downloadCode" aria-label="Download code">
+                                <i data-lucide="download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Code Editor Area -->
+                    <div class="editor-content">
+                        <div class="line-numbers" id="lineNumbers"></div>
+                        <textarea id="codeTextarea" class="code-textarea" spellcheck="false"
+                            placeholder="Start coding...">// Welcome to Cpp Sensei!
+// Let's start with a simple C++ example
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num;
+    cout << "Enter a number: ";
+    cin >> num;
+    cout << "You entered: " << num << endl;
+    return 0;
+}
+</textarea>
+                    </div>
+
+                    <!-- Console Output -->
+                    <div class="console-panel" id="consolePanel"
+                        style="display: none; border-top: 1px solid #333; background: #1e1e1e; padding: 10px; font-family: 'Fira Code', monospace; color: #fff; flex-direction: column; height: 200px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-shrink: 0;">
+                            <span style="font-size: 0.8rem; text-transform: uppercase; color: #888;">Console
+                                Output</span>
+                            <button id="closeConsole"
+                                style="background: none; border: none; color: #888; cursor: pointer;">&times;</button>
+                        </div>
+                        <div id="consoleOutput"
+                            style="white-space: pre-wrap; font-size: 0.9rem; flex-grow: 1; overflow-y: auto;"></div>
+                        <div style="display: flex; border-top: 1px solid #333; padding-top: 5px; margin-top: 5px;">
+                            <span style="color: #0f0; margin-right: 5px;">&gt;</span>
+                            <input type="text" id="consoleInput" placeholder="Type input here..."
+                                style="background: transparent; border: none; color: white; font-family: inherit; flex-grow: 1; outline: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Explanation Panel -->
+            <div class="explanation-panel">
+                <div class="explanation-container">
+                    <!-- Panel Header -->
+                    <div class="explanation-header">
+                        <div class="explanation-header-left">
+                            <h2 class="explanation-title" id="explanationTitle">AI Explanations</h2>
+                            <span class="explanation-badge" id="explanationBadge" style="display: none;"></span>
+                        </div>
+
+                        <button class="btn btn-sm" id="toggleBeginnerMode">
+                            <i data-lucide="graduation-cap" class="beginner-icon"></i>
+                            <i data-lucide="brain" class="advanced-icon" style="display: none;"></i>
+                            <span class="mode-text">Beginner Mode</span>
+                        </button>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="explanation-content" id="explanationContent">
+                        <!-- Idle State -->
+                        <div class="explanation-idle" id="explanationIdle">
+                            <div class="idle-icon">
+                                <i data-lucide="code"></i>
+                            </div>
+                            <div class="idle-content">
+                                <h3>Ready to Learn!</h3>
+                                <p>Click "Line-by-Line" or "Full Explain" to get AI-powered explanations of your code.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Line Explanations -->
+                        <div class="line-explanations" id="lineExplanations" style="display: none;"></div>
+
+                        <!-- Full Explanations -->
+                        <div class="full-explanations" id="fullExplanations" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- AI Chatbox -->
+    <div class="ai-chatbox" id="aiChatbox">
+        <div class="chatbox-header" id="chatboxHeader">
+            <div class="chatbox-header-left">
+                <div class="ai-avatar">
+                    <i data-lucide="bot"></i>
+                </div>
+                <div class="chatbox-info">
+                    <span class="chatbox-title">AI Assistant</span>
+                    <span class="chatbox-status">Ready to help</span>
+                </div>
+            </div>
+            <button class="chatbox-toggle" id="chatboxToggle">
+                <i data-lucide="chevron-up" class="expand-icon"></i>
+                <i data-lucide="chevron-down" class="collapse-icon" style="display: none;"></i>
+            </button>
+        </div>
+
+        <div class="chatbox-content" id="chatboxContent">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message ai-message">
+                    <div class="message-avatar">
+                        <i data-lucide="bot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hi! I'm C++ Sensei. Ask me anything about your code! 🚀</p>
+                        <div class="starter-buttons"
+                            style="margin-top: 10px; display: flex; gap: 5px; flex-wrap: wrap;">
+                            <button class="btn btn-xs btn-outline" onclick="loadStarterCode('io')">Basic I/O</button>
+                            <button class="btn btn-xs btn-outline" onclick="loadStarterCode('array')">Arrays</button>
+                            <button class="btn btn-xs btn-outline" onclick="loadStarterCode('string')">Strings</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="quick-action-btn" data-action="step-by-step">
+                    <i data-lucide="list"></i>
+                    Explain step by step
+                </button>
+                <button class="quick-action-btn" data-action="optimize">
+                    <i data-lucide="zap"></i>
+                    Optimize my code
+                </button>
+                <button class="quick-action-btn" data-action="find-errors">
+                    <i data-lucide="alert-circle"></i>
+                    Find errors
+                </button>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything about your code..."
+                        maxlength="500">
+                    <button class="send-button" id="sendButton">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="public/script.js"></script>
+</body>
+
+</html>
